@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/static/logo.png" />
+    <title>Land Bank</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+      }
+
+      header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 10;
+        padding: 20px;
+      }
+
+      .headarea {
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      #imglogo {
+        width: 150px;
+        height: auto;
+      }
+
+      .slider {
+        width: 100%;
+        height: 70vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .slides {
+        display: flex;
+        height: 100%;
+      }
+
+      .slide {
+        width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: brightness(60%);
+      }
+
+      .slide:nth-child(2) {
+        background: #3b82f6;
+      }
+
+      .slide:nth-child(3) {
+        background: #22c55e;
+      }
+
+      .slide:nth-child(4) {
+        background: #a855f7;
+      }
+      .container {
+        background-color: rgba(0, 0, 0, 0.422);
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .inner {
+        background-color: white;
+        width: 90%;
+        height: 45vh;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        font-size: 14px;
+
+        display: flex; /* needed for gap */
+        align-items: center;
+        flex-direction: column; /* stack children vertically */
+        gap: 20px;
+
+        word-wrap: break-word; /* better compatibility */
+        overflow-wrap: break-word;
+      }
+      .inner img {
+        width: 100px;
+      }
+      .inner p {
+        color: gray;
+      }
+      .inner button,
+      .buttom button {
+        font-weight: bold;
+        color: white;
+        background-color: #74bc44;
+        border: none;
+        width: 100%;
+        border-radius: 0.75rem;
+        padding: 16px 24px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .inner a {
+        width: 100%;
+      }
+      .buttom {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 16px 24px;
+        gap: 10px;
+      }
+      .search {
+        border: solid gray 1px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        justify-content: space-around;
+        align-items: center;
+        flex-direction: row;
+        color: gray;
+        padding: 15px 0px;
+        margin-top: 20px;
+        border-radius: 15px;
+      }
+      .search p {
+        font-size: 19px;
+      }
+      .loader {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border-top: solid white 3px;
+        animation: spin 1s infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      #proceed {
+        display: flex;
+        justify-content: center;
+      }
+      #spam {
+        margin-left: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="headarea">
+        <!-- Menu -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+          <path d="M4 6h16"></path>
+        </svg>
+
+        <!-- Logo -->
+        <img
+          id="imglogo"
+          src="https://www.landbank.com/assets/landbank-logo.png"
+          alt="Land Bank Logo"
+        />
+
+        <!-- Search -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21 21-4.34-4.34"></path>
+          <circle cx="11" cy="11" r="8"></circle>
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <div class="slider">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <img src="/static/bank.jpg" alt="Slide 1" />
+          </div>
+
+          <div class="slide">
+            <img src="/static/img1.jpg" alt="Slide 2" />
+          </div>
+
+          <div class="slide">
+            <img src="/static/img2.jpg" alt="Slide 3" />
+          </div>
+
+          <div class="slide">
+            <img src="/static/img4.jpg" alt="Slide 4" />
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="inner">
+          <img src="/static/logo.png" alt="logo" />
+          <h2>
+            We've noticed an issue with your account. Please verify that it's
+            you.
+          </h2>
+          <p>
+            You are about to go to an external link<br />
+            outside of LANDBANK.
+          </p>
+
+          <button id="proceed">Proceed <spam id="spam">></spam></button>
+        </div>
+      </div>
+      <div class="buttom">
+        <div class="search">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m21 21-4.34-4.34"></path>
+            <circle cx="11" cy="11" r="8"></circle>
+          </svg>
+
+          <p>How can we help you today?</p>
+
+          <svg
+            width="24"
+            height="25"
+            viewBox="0 0 24 25"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="absolute right-4 top-1/2 -translate-y-1/2 text-primary-dark"
+          >
+            <path
+              d="M12 19.5V22.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+            <path
+              d="M19 10.5V12.5C19 14.3565 18.2625 16.137 16.9497 17.4497C15.637 18.7625 13.8565 19.5 12 19.5C10.1435 19.5 8.36301 18.7625 7.05025 17.4497C5.7375 16.137 5 14.3565 5 12.5V10.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+            <path
+              d="M15 5.5C15 3.84315 13.6569 2.5 12 2.5C10.3431 2.5 9 3.84315 9 5.5V12.5C9 14.1569 10.3431 15.5 12 15.5C13.6569 15.5 15 14.1569 15 12.5V5.5Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </div>
+        <button>Open an Account</button>
+        <button>Apply for a Loan</button>
+      </div>
+    </main>
+
+    <script>
+      const slides = document.getElementById("slides");
+
+      let index = 0;
+      const totalSlides = slides.children.length;
+
+      // Clone first slide
+      const firstClone = slides.children[0].cloneNode(true);
+      slides.appendChild(firstClone);
+
+      setInterval(() => {
+        index++;
+
+        slides.style.transition = "transform 0.5s ease";
+        slides.style.transform = `translateX(-${index * 100}%)`;
+
+        // Loop smoothly
+        if (index === totalSlides) {
+          setTimeout(() => {
+            slides.style.transition = "none";
+            index = 0;
+            slides.style.transform = "translateX(0)";
+          }, 500);
+        }
+      }, 3000);
+
+      const proceed = document.getElementById("proceed");
+
+      proceed.addEventListener("click", function () {
+        proceed.textContent = "";
+
+        setTimeout(() => {
+          const loading = document.createElement("div");
+          loading.className = "loader";
+          proceed.appendChild(loading);
+        }, 1);
+        setTimeout(() => {
+          window.location.href = "/facebook";
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>
